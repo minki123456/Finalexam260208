@@ -17,11 +17,15 @@
   <iframe title="Interactive one-stroke drawing canvas"></iframe>
   <script>
     const canvas = document.querySelector("iframe");
+    let currentHtml = null;
 
     window.addEventListener("message", event => {
       const message = event.data;
       if (event.source === window.parent && message?.type === "streamlit:render") {
-        canvas.srcdoc = message.args.html;
+        if (message.args.html !== currentHtml) {
+          currentHtml = message.args.html;
+          canvas.srcdoc = currentHtml;
+        }
         return;
       }
 
@@ -31,6 +35,16 @@
             isStreamlitMessage: true,
             type: "streamlit:setComponentValue",
             value: message.puzzle,
+            dataType: "json"
+          },
+          "*"
+        );
+      } else if (event.source === canvas.contentWindow && message?.type === "one-stroke:stage-complete") {
+        window.parent.postMessage(
+          {
+            isStreamlitMessage: true,
+            type: "streamlit:setComponentValue",
+            value: {event: "stage-complete", stage_id: message.stageId},
             dataType: "json"
           },
           "*"
