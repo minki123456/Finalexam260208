@@ -1,19 +1,25 @@
-# :earth_americas: GDP dashboard template
+# 한붓 탐험대
 
-A simple Streamlit app showing the GDP of different countries in the world.
+초등학생이 붓을 떼지 않고 그림의 모든 선을 한 번씩 그려 보는 Streamlit 한붓그리기 웹사이트입니다.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://gdp-dashboard-template.streamlit.app/)
+- 시작 화면에서 난이도별 퍼즐, 한붓그리기 원리, 나만의 퍼즐 만들기를 선택할 수 있어요.
+- 새싹, 도전, 달인 세 단계에서 쉬운 그림부터 차례로 연습할 수 있어요.
+- 물고기, 나비, 집, 우산, 고양이처럼 익숙한 그림도 한붓으로 그려 볼 수 있어요.
+- 점을 마우스나 손가락으로 끌어 선을 그리고, 단계를 깨면 다음 단계로 이어갈 수 있어요.
+- 나만의 그림에서는 점을 추가하고 자유롭게 옮긴 뒤, 점끼리 직접 이어 퍼즐을 만들 수 있어요.
+- 그림 이름을 입력하고 `완료하고 저장하기`를 누르면 저장소의 `data/custom_puzzles.json`에 보관돼요. 시작 화면의 `내가 만든 한붓그리기 하러 가기`에서 다시 풀 수 있어요.
+- 큰 붓끝에서 이어지는 먹선과 붓글씨 느낌의 글꼴로 종이와 먹물의 분위기를 살렸어요.
 
-### How to run it on your own machine
+## 실행 방법
 
-1. Install the requirements
+프로젝트에 필요한 패키지는 `requirements.txt`에 기록되어 있습니다. 패키지가 없다면 현재 Python 환경에 설치하세요.
 
-   ```
-   $ pip install -r requirements.txt
-   ```
+```bash
+python -m pip install -r requirements.txt
+```
 
-2. Run the app
+앱 실행 명령:
 
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+```bash
+python -m streamlit run streamlit_app.py
+```
